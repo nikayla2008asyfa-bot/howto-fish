@@ -24,3 +24,353 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ============================================================
+   HOW TO FISH — shared game UI
+   Dipakai di semua halaman game (login, register, loading,
+   dashboard, shop, topic, fishing) supaya style-nya konsisten
+   dan gak perlu copy-paste per halaman.
+   ============================================================ */
+
+.htf-shell {
+  min-height: 100dvh;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: transparent;
+}
+
+.htf-shell--center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.htf-shell--top {
+  padding: 40px 20px;
+}
+
+.htf-shell::before {
+  content: "";
+  position: fixed;
+  width: 150%;
+  height: 70%;
+  top: -25%;
+  left: -25%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    120deg,
+    transparent 15%,
+    rgba(66, 255, 198, 0.5) 35%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(0, 229, 255, 0.5) 65%,
+    transparent 85%
+  );
+
+  filter: blur(35px);
+  transform: rotate(-8deg);
+  animation: htf-aurora-move 8s ease-in-out infinite alternate;
+}
+
+@keyframes htf-aurora-move {
+  from { transform: rotate(-8deg) translateX(-5%); }
+  to { transform: rotate(-8deg) translateX(5%); }
+}
+
+.htf-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 45px 40px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.htf-card--sm { max-width: 380px; }
+.htf-card--md { max-width: 480px; }
+.htf-card--lg { max-width: 900px; margin: 0 auto; padding: 35px; }
+
+.htf-title {
+  color: white;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.htf-heading {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.htf-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.htf-coins {
+  display: inline-block;
+  padding: 8px 16px;
+  margin-bottom: 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  font-size: 14px;
+}
+
+.htf-input-box { margin-bottom: 18px; text-align: left; }
+
+.htf-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  color: #16445c;
+}
+
+.htf-input::placeholder { color: #7a8d96; }
+
+.htf-input:focus {
+  box-shadow: 0 0 0 3px rgba(0, 255, 210, 0.35);
+}
+
+.htf-btn-primary {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 12px;
+  background: #00d9b5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 217, 181, 0.35);
+  transition: 0.3s;
+}
+
+.htf-btn-primary:hover { background: #00f0c8; transform: translateY(-2px); }
+.htf-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.htf-btn-secondary {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.htf-btn-secondary:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+.htf-btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.htf-back-button {
+  margin-top: 25px;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.htf-back-button:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-2px); }
+
+.htf-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.htf-link-row {
+  margin-top: 25px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+}
+
+.htf-link-row a {
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.htf-link-row a:hover { text-decoration: underline; }
+
+.htf-error {
+  color: #ffd1d1;
+  font-size: 13px;
+  margin: -10px 0 15px;
+  text-align: left;
+}
+
+/* Shop / topic grid cards */
+.htf-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.htf-item-card {
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  color: white;
+  transition: 0.3s;
+  cursor: pointer;
+  text-align: center;
+}
+
+.htf-item-card:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-4px); }
+.htf-item-card:disabled { cursor: default; }
+
+.htf-item-icon { font-size: 35px; margin-bottom: 12px; }
+.htf-item-name { font-size: 17px; font-weight: bold; margin-bottom: 8px; }
+.htf-item-price { font-size: 14px; color: rgba(255, 255, 255, 0.9); }
+.htf-item-owned {
+  margin-top: 10px;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(0, 217, 181, 0.35);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Loading bar */
+.htf-progress-container {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(5px);
+}
+
+.htf-progress-bar {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #00d9b5, #00e5ff, #ffffff);
+  box-shadow: 0 0 15px rgba(0, 255, 220, 0.8);
+  animation: htf-progress 4s linear forwards;
+}
+
+@keyframes htf-progress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Quiz */
+.htf-quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 25px 0;
+  text-align: left;
+}
+
+.htf-quiz-option {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.htf-quiz-option:hover { background: rgba(255, 255, 255, 0.22); }
+
+.htf-quiz-option--correct {
+  background: rgba(0, 217, 181, 0.45);
+  border-color: rgba(0, 217, 181, 0.8);
+}
+
+.htf-quiz-option--wrong {
+  background: rgba(255, 90, 90, 0.4);
+  border-color: rgba(255, 90, 90, 0.7);
+}
+
+.htf-feedback {
+  margin: 15px 0;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  min-height: 22px;
+}
+
+@media (max-width: 500px) {
+  .htf-card--sm, .htf-card--md { padding: 35px 25px; }
+  .htf-title { font-size: 30px; }
+}
+
+@media (max-width: 600px) {
+  .htf-card--lg { padding: 25px 20px; }
+  .htf-cards-grid, .htf-menu-grid { grid-template-columns: 1fr; }
+  .htf-title { font-size: 30px; }
+}
+
+/* ===== Latar & tambahan fitur ===== */
+body {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(0, 255, 190, 0.75), transparent 45%),
+    radial-gradient(ellipse at 80% 25%, rgba(0, 210, 255, 0.7), transparent 45%),
+    linear-gradient(135deg, #062c68, #008f9d, #064e86) fixed;
+}
+.htf-bgvideo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; }
+body.htf-has-video .htf-shell::before { display: none; }
+body > div, body > main { position: relative; z-index: 1; }
+/* halaman lama (Topic/Settings) punya latar sendiri: dibuat transparan agar video terlihat */
+[class*="__page"] { background: transparent !important; }
+
+.htf-scene { min-height: 150px; margin: 0 0 22px; border-radius: 18px; background: rgba(0,0,0,0.18); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; position: relative; padding: 12px; }
+.htf-scene-text { color: white; font-weight: bold; margin-top: 8px; }
+.htf-anim-video { width: 100%; max-height: 220px; object-fit: cover; border-radius: 14px; }
+.htf-fallback-cast { font-size: 60px; transform-origin: top left; animation: htf-cast 1.2s ease-in-out infinite alternate; }
+.htf-bobber { font-size: 34px; animation: htf-bob 1.2s ease-in-out infinite; }
+.htf-fallback-disturb { font-size: 56px; animation: htf-shake 0.35s linear infinite; }
+@keyframes htf-cast { from { transform: rotate(-35deg); } to { transform: rotate(25deg); } }
+@keyframes htf-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+@keyframes htf-shake { 0%,100% { transform: translateX(-6px) rotate(-4deg); } 50% { transform: translateX(6px) rotate(4deg); } }
+
+.htf-modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,10,30,0.65); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.htf-modal { width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; padding: 32px 28px; text-align: center; color: white; background: rgba(8, 60, 100, 0.92); border: 1px solid rgba(255,255,255,0.3); border-radius: 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+.htf-topic-list { display: flex; flex-direction: column; gap: 10px; }
+
+.htf-tier-title { text-align: left; font-size: 20px; font-weight: bold; letter-spacing: 2px; padding-bottom: 6px; margin-bottom: 14px; border-bottom: 2px solid; }
+.htf-fish-card { display: flex; flex-direction: column; align-items: center; border-width: 2px; border-style: solid; }
+.htf-sell-row { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; width: 100%; }
+.htf-sell-row .htf-btn-secondary { padding: 8px 10px; font-size: 12px; }

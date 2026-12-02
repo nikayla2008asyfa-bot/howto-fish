@@ -1,0 +1,70 @@
+.page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #18c9b5, #11b8d1, #075b91);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 750px;
+  padding: 45px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.container h1 {
+  font-size: 35px;
+}
+
+.container p {
+  font-size: 17px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.water {
+  font-size: 80px;
+  margin: 25px;
+}
+
+.fishButton {
+  margin-top: 25px;
+  padding: 17px 45px;
+  border: none;
+  border-radius: 15px;
+  background: #08d4b7;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.fishButton:hover {
+  transform: translateY(-4px);
+  background: #00bea5;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 25px;
+  color: white;
+  text-decoration: none;
+  opacity: 0.8;
+}

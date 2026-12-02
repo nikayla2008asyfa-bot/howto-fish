@@ -1,0 +1,70 @@
+.page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #18c9b5, #11b8d1, #075b91);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 700px;
+  padding: 45px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.container h1 {
+  font-size: 35px;
+}
+
+.item {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.itemIcon {
+  font-size: 50px;
+}
+
+.price {
+  margin: 10px;
+  font-weight: bold;
+  color: #ffe26b;
+}
+
+.item button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 12px;
+  background: #08d4b7;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.item button:hover {
+  transform: translateY(-3px);
+}
+
+.item button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.back {
+  display: block;
+  margin-top: 30px;
+  color: white;
+  text-decoration: none;
+}

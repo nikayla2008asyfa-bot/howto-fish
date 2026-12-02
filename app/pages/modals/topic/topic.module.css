@@ -1,0 +1,387 @@
+.page {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: white;
+  overflow-x: hidden;
+
+  background: radial-gradient(circle at 20% 20%, rgba(48, 255, 205, 0.55), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(0, 204, 255, 0.5), transparent 35%),
+    radial-gradient(circle at 50% 90%, rgba(0, 150, 190, 0.5), transparent 40%),
+    linear-gradient(135deg, #12c9a5, #08bcd4, #0877a8, #075582);
+
+  background-size: 200% 200%;
+  animation: oceanAura 10s ease infinite;
+}
+
+@keyframes oceanAura {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* BUBBLES */
+.bubble {
+  position: fixed;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.25);
+  animation: bubbleUp linear infinite;
+  pointer-events: none;
+}
+
+.bubble:nth-child(1) { width: 20px; height: 20px; left: 8%; animation-duration: 9s; }
+.bubble:nth-child(2) { width: 12px; height: 12px; left: 20%; animation-duration: 6s; animation-delay: 2s; }
+.bubble:nth-child(3) { width: 28px; height: 28px; left: 35%; animation-duration: 11s; animation-delay: 1s; }
+.bubble:nth-child(4) { width: 15px; height: 15px; left: 55%; animation-duration: 7s; animation-delay: 3s; }
+.bubble:nth-child(5) { width: 25px; height: 25px; left: 72%; animation-duration: 10s; animation-delay: 1s; }
+.bubble:nth-child(6) { width: 10px; height: 10px; left: 88%; animation-duration: 6s; animation-delay: 2s; }
+
+@keyframes bubbleUp {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  50% { transform: translateY(-50vh) translateX(25px); }
+  100% { transform: translateY(-115vh) translateX(-25px); opacity: 0; }
+}
+
+/* DECORATION */
+.fish {
+  position: fixed;
+  font-size: 45px;
+  pointer-events: none;
+  animation: swim 12s linear infinite;
+  opacity: 0.8;
+}
+
+.fish.one { top: 18%; left: -70px; }
+.fish.two { top: 55%; left: -100px; animation-delay: 5s; font-size: 32px; }
+
+@keyframes swim {
+  0% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(55vw) translateY(-25px); }
+  100% { transform: translateX(115vw) translateY(10px); }
+}
+
+/* MAIN CONTAINER */
+.container {
+  width: 92%;
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 35px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+/* HEADER */
+.logo {
+  text-align: center;
+  font-size: 38px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 15px;
+  opacity: 0.9;
+  margin-top: 8px;
+}
+
+.wave {
+  text-align: center;
+  font-size: 25px;
+  margin: 10px 0 25px;
+}
+
+.title {
+  text-align: center;
+  font-size: 29px;
+  margin-top: 10px;
+}
+
+.description {
+  text-align: center;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* TOPIC CARDS */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.topicCard {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  min-height: 160px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 25px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+  color: white;
+  text-align: left;
+  font-family: inherit;
+}
+
+.topicCard:hover {
+  transform: translateY(-8px) scale(1.02);
+  background: linear-gradient(135deg, rgba(77, 255, 218, 0.35), rgba(0, 190, 255, 0.25));
+}
+
+.topicCard::after {
+  content: "✦";
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  font-size: 20px;
+  opacity: 0.5;
+}
+
+.icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.15));
+}
+
+.topicCard h3 {
+  margin: 5px 0 8px;
+  font-size: 20px;
+}
+
+.topicCard p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.level {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+}
+
+/* LESSON */
+.lessonHeader {
+  text-align: center;
+}
+
+.lessonIcon {
+  font-size: 65px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.lessonHeader h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.lessonHeader p {
+  opacity: 0.85;
+}
+
+/* PROGRESS */
+.progressArea {
+  margin: 25px 0;
+}
+
+.progressInfo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  font-size: 13px;
+}
+
+.progressBar {
+  height: 13px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #53ffd0, #28d9ff);
+  border-radius: 20px;
+  box-shadow: 0 0 12px rgba(40, 255, 220, 0.6);
+}
+
+/* MATERIAL CARD */
+.material {
+  padding: 30px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  line-height: 1.7;
+}
+
+.material :global(h2) {
+  margin-top: 0;
+  font-size: 25px;
+}
+
+.material :global(h3) {
+  margin-top: 28px;
+}
+
+.material :global(.formula) {
+  text-align: center;
+  padding: 17px;
+  margin: 15px 0;
+  border-radius: 18px;
+  background: rgba(0, 50, 80, 0.22);
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.material :global(.example) {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  border-left: 4px solid #53ffd0;
+}
+
+.material :global(.tip) {
+  margin-top: 25px;
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(83, 255, 208, 0.18), rgba(0, 200, 255, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.page button {
+  font-family: inherit;
+}
+
+.mainButton {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 18px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #08d8b7, #09aee8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mainButton:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.backButton {
+  padding: 15px 25px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+/* QUIZ */
+.quizCard {
+  padding: 30px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.question {
+  font-size: 27px;
+  font-weight: bold;
+  margin: 30px 0;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.answer {
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.answer:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.23);
+}
+
+.feedback {
+  min-height: 30px;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+/* FINISH */
+.finish {
+  text-align: center;
+}
+
+.finishIcon {
+  font-size: 80px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.xpBox {
+  padding: 20px;
+  margin: 25px auto;
+  max-width: 300px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 20px;
+}
+
+.xp {
+  font-size: 35px;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+  .container { padding: 25px 18px; }
+  .topics { grid-template-columns: 1fr; }
+  .answers { grid-template-columns: 1fr; }
+  .logo { font-size: 28px; }
+  .buttons { flex-direction: column; }
+}
